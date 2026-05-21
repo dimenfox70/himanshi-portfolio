@@ -2,9 +2,9 @@ import {
   Palette, Box, Globe, ShoppingBag, Database, Plane,
   Sparkles, Film, Layers, Wand2, MonitorSmartphone, Paintbrush,
 } from "lucide-react";
-import { SectionLabel } from "./SectionLabel";
-import { Reveal } from "./Reveal";
-import { TiltCard } from "./TiltCard";
+import { SectionLabel } from "../SectionLabel";
+import { Reveal } from "../Reveal";
+import { TiltCard } from "../TiltCard";
 
 const services = [
   { icon: Palette, t: "Brand Identity", d: "Logo systems, visual languages, guidelines." },
