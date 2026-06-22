@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: oklch(0.16 0.005 285);
+  --color-surface: oklch(0.2 0.006 285);
+  --color-surface-2: oklch(0.24 0.006 285);
+  --color-border: oklch(0.3 0.006 285);
+  --color-foreground: oklch(0.97 0.003 285);
+  --color-muted: oklch(0.65 0.01 285);
+  --color-accent: oklch(0.72 0.15 145);
+  --color-accent-foreground: oklch(0.16 0.02 145);
+  --color-danger: oklch(0.62 0.2 25);
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Thin scrollbars to match the premium dashboard feel */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}

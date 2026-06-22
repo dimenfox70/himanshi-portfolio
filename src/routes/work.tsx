@@ -35,9 +35,9 @@ const projects: { img: string; title: string; client: string; tag: Exclude<Categ
 export const Route = createFileRoute("/work")({
   head: () => ({
     meta: [
-      { title: "Work — Studio Aurelis" },
+      { title: "Work — Growth Studio" },
       { name: "description", content: "Selected projects across branding, packaging, web, CMS, AI direction and campaigns." },
-      { property: "og:title", content: "Work — Studio Aurelis" },
+      { property: "og:title", content: "Work — Growth Studio" },
       { property: "og:description", content: "Selected projects across branding, packaging, web, CMS, AI direction and campaigns." },
       { property: "og:url", content: "/work" },
     ],

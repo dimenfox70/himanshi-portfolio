@@ -17,7 +17,7 @@ export const Route = createFileRoute("/ai")({
     meta: [
       { title: "AI Lab — Cinematic AI Films & Visuals" },
       { name: "description", content: "Generative AI films, editorial imagery, prompt engineering and creative automation pipelines." },
-      { property: "og:title", content: "AI Lab — Studio Aurelis" },
+      { property: "og:title", content: "AI Lab — Growth Studio" },
       { property: "og:description", content: "Cinematic AI films, editorial AI imagery and creative automation." },
       { property: "og:url", content: "/ai" },
     ],

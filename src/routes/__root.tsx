@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
+import favicon from "@/assets/favicon.png";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { CustomCursor } from "@/components/CustomCursor";
@@ -64,16 +65,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#111111" },
-      { title: "Studio Aurelis — Brand, Build, Intelligence" },
-      { name: "description", content: "Studio Aurelis — a multidisciplinary creative studio crafting premium brand systems, immersive websites, CMS portals and cinematic AI visuals." },
-      { name: "author", content: "Studio Aurelis" },
-      { property: "og:title", content: "Studio Aurelis — Brand, Build, Intelligence" },
-      { property: "og:description", content: "Premium brand systems, immersive websites, CMS portals and cinematic AI visuals." },
+      { title: "Growth Studio — Shopify Development, CRO & Commerce Solutions" },
+      { name: "description", content: "Growth Studio helps D2C brands scale through Shopify development, conversion optimization, custom integrations and growth-focused commerce solutions." },
+      { name: "author", content: "Growth Studio" },
+      { property: "og:title", content: "Growth Studio — Shopify Development, CRO & Commerce Solutions" },
+      { property: "og:description", content: "Shopify development, conversion optimization, custom integrations and growth-focused commerce solutions for D2C brands." },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Studio Aurelis" },
+      { property: "og:site_name", content: "Growth Studio" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      { rel: "icon", type: "image/png", href: favicon },
+      { rel: "apple-touch-icon", href: favicon },
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },

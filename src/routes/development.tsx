@@ -33,7 +33,7 @@ export const Route = createFileRoute("/development")({
     meta: [
       { title: "Development — Websites, Shopify & CMS Portals" },
       { name: "description", content: "Custom websites, Shopify storefronts, CMS portals and travel management systems engineered for scale." },
-      { property: "og:title", content: "Development — Studio Aurelis" },
+      { property: "og:title", content: "Development — Growth Studio" },
       { property: "og:description", content: "Custom websites, Shopify storefronts and CMS portals engineered for scale." },
       { property: "og:url", content: "/development" },
     ],
@@ -49,11 +49,12 @@ function DevPage() {
         <Reveal>
           <SectionLabel index="D /" label="Build" />
           <h1 className="mt-6 font-display text-balance text-6xl sm:text-7xl md:text-[8vw] leading-[0.9]">
-            Software that <span className="italic text-gradient-gold">feels designed.</span>
+            Shopify Solutions <span className="italic text-gradient-gold">Built For Growth.</span>
           </h1>
           <p className="mt-8 max-w-2xl text-lg text-foreground/75">
-            Storefronts, dashboards, portals — engineered end-to-end with the
-            same craft we bring to identity.
+            From custom storefronts and advanced integrations to conversion
+            optimization and automation, every solution is engineered to support
+            long-term business growth.
           </p>
         </Reveal>
 
@@ -68,7 +69,7 @@ function DevPage() {
                     <span className="h-2.5 w-2.5 rounded-full bg-foreground/20" />
                     <span className="h-2.5 w-2.5 rounded-full bg-foreground/20" />
                     <span className="ml-3 rounded-full bg-background/80 px-3 py-1 font-mono text-[10px] text-foreground/55">
-                      aurelis.studio/{p.title.toLowerCase().replace(/\s+/g, "-")}
+                      growthstudio.co/{p.title.toLowerCase().replace(/\s+/g, "-")}
                     </span>
                   </div>
                   <div className="aspect-[16/10] overflow-hidden">

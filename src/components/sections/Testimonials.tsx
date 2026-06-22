@@ -3,9 +3,9 @@ import { Reveal } from "../Reveal";
 import { Quote } from "lucide-react";
 
 const testimonials = [
-  { q: "The most considered creative partner we've ever worked with. Every detail felt premeditated.", a: "Anaïs Roux", r: "Founder, Maison Noir" },
-  { q: "Shipped a CMS in six weeks that our team still calls the best tool we own.", a: "Daniel Park", r: "Head of Product, Atlas Travel" },
-  { q: "Made our brand look like a film. Sales followed.", a: "Liv Henriksen", r: "CEO, Verde 33" },
+  { q: "The most considered Shopify partner we've worked with. Every detail of the store felt premeditated.", a: "Brand Founder", r: "D2C Beauty Brand" },
+  { q: "Rebuilt our store in weeks and our conversion rate has never looked better.", a: "Head of Ecommerce", r: "Fashion & Apparel Brand" },
+  { q: "Made our brand feel premium and the sales followed. Truly growth-focused work.", a: "Marketing Director", r: "Packaged Foods Brand" },
 ];
 
 export function Testimonials() {

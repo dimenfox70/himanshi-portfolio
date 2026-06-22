@@ -2,8 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/Hero";
 import { AboutTeaser } from "@/components/sections/AboutTeaser";
 import { ServicesSection } from "@/components/sections/Services";
-import { FeaturedWork } from "@/components/sections/FeaturedWork";
-import { AITeaser } from "@/components/sections/AITeaser";
+import { FeaturedShopifyProjects } from "@/components/sections/FeaturedShopifyProjects";
+import { OngoingWork } from "@/components/sections/OngoingWork";
+import { Industries } from "@/components/sections/Industries";
 import { Timeline } from "@/components/sections/Timeline";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { ContactCTA } from "@/components/sections/ContactCTA";
@@ -12,10 +13,10 @@ import { Marquee } from "@/components/Marquee";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Studio Aurelis — Brand, Build, Intelligence" },
-      { name: "description", content: "Multidisciplinary creative studio crafting premium brand systems, immersive websites, CMS portals and cinematic AI visuals." },
-      { property: "og:title", content: "Studio Aurelis — Brand, Build, Intelligence" },
-      { property: "og:description", content: "Premium brand systems, immersive websites, CMS portals and cinematic AI visuals." },
+      { title: "Shopify Growth Partner | Shopify Development, CRO & Custom Solutions" },
+      { name: "description", content: "Helping D2C brands scale through Shopify development, conversion optimization, custom integrations, sales funnels, and growth-focused commerce solutions." },
+      { property: "og:title", content: "Shopify Growth Partner | Shopify Development, CRO & Custom Solutions" },
+      { property: "og:description", content: "Shopify development, conversion optimization, custom integrations and growth-focused commerce solutions for D2C brands." },
       { property: "og:url", content: "/" },
     ],
     links: [{ rel: "canonical", href: "/" }],
@@ -29,9 +30,10 @@ function Index() {
       <Hero />
       <AboutTeaser />
       <ServicesSection />
-      <FeaturedWork />
-      <Marquee items={["Branding", "Shopify", "CMS", "AI Films", "Packaging", "UI / UX", "Motion", "Travel Portals"]} />
-      <AITeaser />
+      <FeaturedShopifyProjects />
+      <OngoingWork />
+      <Marquee items={["Shopify CRO", "Automation", "Chatbot Integration", "Virtual Try-On Integration", "Development", "Custom Software"]} />
+      <Industries />
       <Timeline />
       <Testimonials />
       <ContactCTA />

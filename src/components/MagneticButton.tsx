@@ -36,5 +36,5 @@ export function MagneticButton({ to, href, children, className, variant = "prima
   );
 
   if (to) return <Link to={to} onMouseMove={onMove} onMouseLeave={onLeave} className={styles}>{inner}</Link>;
-  return <a href={href} onMouseMove={onMove} onMouseLeave={onLeave} className={styles}>{inner}</a>;
+  return <a href={href} target="_blank" rel="noopener noreferrer" onMouseMove={onMove} onMouseLeave={onLeave} className={styles}>{inner}</a>;
 }

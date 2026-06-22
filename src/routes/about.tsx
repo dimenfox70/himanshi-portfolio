@@ -2,14 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "@/components/Reveal";
 import { SectionLabel } from "@/components/SectionLabel";
 import { Timeline } from "@/components/sections/Timeline";
-import portrait from "@/assets/portrait.jpg";
+import Portrait from "@/assets/Portrait.png";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — Studio Aurelis" },
+      { title: "About — Growth Studio" },
       { name: "description", content: "A multidisciplinary creative studio bridging design, engineering and AI direction." },
-      { property: "og:title", content: "About — Studio Aurelis" },
+      { property: "og:title", content: "About — Growth Studio" },
       { property: "og:description", content: "A multidisciplinary creative studio bridging design, engineering and AI direction." },
       { property: "og:url", content: "/about" },
     ],
@@ -32,7 +32,7 @@ function AboutPage() {
         <div className="mt-20 grid gap-12 lg:grid-cols-12 lg:items-start">
           <Reveal className="lg:col-span-5">
             <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border-hairline sticky top-32">
-              <img src={portrait} alt="Founder portrait" loading="lazy" className="h-full w-full object-cover" />
+              <img src={Portrait} alt="Founder Portrait" loading="lazy" className="h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-background/70 to-transparent" />
             </div>
           </Reveal>

@@ -19,9 +19,9 @@ const items = [
 export const Route = createFileRoute("/packaging")({
   head: () => ({
     meta: [
-      { title: "Packaging & Mockups — Studio Aurelis" },
+      { title: "Packaging & Mockups — Growth Studio" },
       { name: "description", content: "Premium packaging design for beverage, beauty, fashion and retail brands, presented through cinematic mockups." },
-      { property: "og:title", content: "Packaging & Mockups — Studio Aurelis" },
+      { property: "og:title", content: "Packaging & Mockups — Growth Studio" },
       { property: "og:description", content: "Premium packaging design for beverage, beauty, fashion and retail brands." },
       { property: "og:url", content: "/packaging" },
     ],

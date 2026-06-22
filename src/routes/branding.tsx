@@ -20,9 +20,9 @@ const logos = [
 export const Route = createFileRoute("/branding")({
   head: () => ({
     meta: [
-      { title: "Branding & Identity — Studio Aurelis" },
+      { title: "Branding & Identity — Growth Studio" },
       { name: "description", content: "Brand identity systems, monograms and visual languages for hospitality, fashion, beauty and tech." },
-      { property: "og:title", content: "Branding & Identity — Studio Aurelis" },
+      { property: "og:title", content: "Branding & Identity — Growth Studio" },
       { property: "og:description", content: "Brand identity systems, monograms and visual languages." },
       { property: "og:url", content: "/branding" },
     ],
