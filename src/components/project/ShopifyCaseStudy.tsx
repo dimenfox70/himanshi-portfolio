@@ -11,6 +11,8 @@ export function ShopifyCaseStudy({ project }: { project: Project }) {
   const tech = project.tech ?? [];
   const outcomes = project.outcomes ?? [];
   const overview = project.overview;
+  const challenge = project.challenge;
+  const results = project.results ?? [];
 
   const [lightbox, setLightbox] = useState<number | null>(null);
 
@@ -38,8 +40,40 @@ export function ShopifyCaseStudy({ project }: { project: Project }) {
 
   return (
     <>
-      {/* Overview */}
-      {overview && (
+      {/* Challenge */}
+      {challenge && (
+        <section className="container-x mx-auto mt-32 max-w-[1600px]">
+          <Reveal>
+            <SectionLabel index="01 /" label="The challenge" />
+            <h2 className="mt-6 font-display text-4xl leading-tight sm:text-5xl md:text-6xl">
+              The <span className="italic text-gradient-gold">brief.</span>
+            </h2>
+          </Reveal>
+          <Reveal className="mt-10" delay={80}>
+            <div className="glass rounded-3xl p-8 md:p-10">
+              <p className="max-w-4xl text-lg leading-relaxed text-foreground/75 md:text-xl">{challenge}</p>
+            </div>
+          </Reveal>
+          {results.length > 0 && (
+            <Reveal className="mt-6" delay={120}>
+              <div className="flex flex-wrap gap-3">
+                {results.map((r) => (
+                  <span
+                    key={r}
+                    className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/[0.06] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/85"
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                    {r}
+                  </span>
+                ))}
+              </div>
+            </Reveal>
+          )}
+        </section>
+      )}
+
+      {/* Overview (legacy / static fallback only) */}
+      {!challenge && overview && (
         <section className="container-x mx-auto mt-32 max-w-[1600px]">
           <Reveal>
             <SectionLabel index="01 /" label="Project overview" />

@@ -28,6 +28,8 @@ export default async function EditProjectPage({ params }: { params: Promise<{ id
     slug: project.slug,
     category_id: project.category_id,
     industry: project.industry ?? "",
+    client_name: project.client_name ?? "",
+    duration: project.duration ?? "",
     short_description: project.short_description ?? "",
     full_description: project.full_description ?? "",
     website_url: project.website_url ?? "",

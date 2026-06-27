@@ -1,14 +1,19 @@
 import { SectionLabel } from "../SectionLabel";
 import { Reveal } from "../Reveal";
 import { Quote } from "lucide-react";
+import type { TestimonialItem } from "@/lib/cms";
 
-const testimonials = [
+const STATIC_TESTIMONIALS: TestimonialItem[] = [
   { q: "The most considered Shopify partner we've worked with. Every detail of the store felt premeditated.", a: "Brand Founder", r: "D2C Beauty Brand" },
   { q: "Rebuilt our store in weeks and our conversion rate has never looked better.", a: "Head of Ecommerce", r: "Fashion & Apparel Brand" },
   { q: "Made our brand feel premium and the sales followed. Truly growth-focused work.", a: "Marketing Director", r: "Packaged Foods Brand" },
 ];
 
-export function Testimonials() {
+export function Testimonials({ items }: { items?: TestimonialItem[] }) {
+  // `items` undefined => not CMS-driven, show defaults. Empty array => hide gracefully.
+  const testimonials = items === undefined ? STATIC_TESTIMONIALS : items;
+  if (testimonials.length === 0) return null;
+
   return (
     <section className="relative py-32 border-t border-border/60">
       <div className="container-x mx-auto max-w-[1600px]">

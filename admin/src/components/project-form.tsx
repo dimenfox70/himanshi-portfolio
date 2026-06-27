@@ -46,6 +46,8 @@ export function ProjectForm({ categories, services, defaults, images = [] }: Pro
       slug: defaults?.slug ?? "",
       category_id: defaults?.category_id ?? null,
       industry: defaults?.industry ?? "",
+      client_name: defaults?.client_name ?? "",
+      duration: defaults?.duration ?? "",
       short_description: defaults?.short_description ?? "",
       full_description: defaults?.full_description ?? "",
       website_url: defaults?.website_url ?? "",
@@ -146,8 +148,18 @@ export function ProjectForm({ categories, services, defaults, images = [] }: Pro
                 </Select>
               </div>
             </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="client_name">Client Name</Label>
+                <Input id="client_name" {...register("client_name")} placeholder="e.g. Me Soo Yum" />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="duration">Duration</Label>
+                <Input id="duration" {...register("duration")} placeholder="e.g. 6–10 weeks" />
+              </div>
+            </div>
             <div className="space-y-2">
-              <Label htmlFor="website_url">Website URL</Label>
+              <Label htmlFor="website_url">Live URL</Label>
               <Input id="website_url" {...register("website_url")} placeholder="https://" />
               {errors.website_url && (
                 <p className="text-xs text-[var(--color-danger)]">{errors.website_url.message}</p>

@@ -2,7 +2,8 @@ import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Clock, ExternalLink, Instagram } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { STUDIO_NAME, WHATSAPP_URL } from "@/lib/site";
-import { getAdjacentProjects, getProject, type Project } from "@/lib/projects";
+import { type Project } from "@/lib/projects";
+import { getProjectDetail } from "@/lib/cms";
 import { ShopifyCaseStudy } from "@/components/project/ShopifyCaseStudy";
 import { SocialShowcase } from "@/components/project/SocialShowcase";
 import { CinematographyShowcase } from "@/components/project/CinematographyShowcase";
@@ -10,20 +11,23 @@ import { BrandingShowcase } from "@/components/project/BrandingShowcase";
 import { AiShowcase } from "@/components/project/AiShowcase";
 
 export const Route = createFileRoute("/projects/$slug")({
-  loader: ({ params }) => {
-    if (!getProject(params.slug)) throw notFound();
+  loader: async ({ params }) => {
+    const detail = await getProjectDetail(params.slug);
+    if (!detail) throw notFound();
+    return detail;
   },
-  head: ({ params }) => {
-    const project = getProject(params.slug);
-    if (!project) return {};
-    const title = `${project.name} — ${project.industry} Case Study`;
+  head: ({ loaderData }) => {
+    if (!loaderData) return {};
+    const { project, seo } = loaderData;
     return {
       meta: [
-        { title: `${project.name} — ${STUDIO_NAME}` },
-        { name: "description", content: project.summary },
-        { property: "og:title", content: title },
-        { property: "og:description", content: project.summary },
+        { title: seo.metaTitle ? `${seo.metaTitle}` : `${project.name} — ${STUDIO_NAME}` },
+        { name: "description", content: seo.metaDescription },
+        { property: "og:title", content: seo.metaTitle },
+        { property: "og:description", content: seo.metaDescription },
+        { property: "og:type", content: "article" },
         { property: "og:url", content: `/projects/${project.slug}` },
+        ...(seo.ogImage ? [{ property: "og:image" as const, content: seo.ogImage }] : []),
       ],
       links: [{ rel: "canonical", href: `/projects/${project.slug}` }],
     };
@@ -59,11 +63,7 @@ function ProjectBody({ project }: { project: Project }) {
 }
 
 function ProjectDetail() {
-  const { slug } = Route.useParams();
-  const project = getProject(slug);
-  if (!project) return null;
-
-  const { prev, next } = getAdjacentProjects(slug);
+  const { project, prev, next } = Route.useLoaderData();
   const primary = getPrimaryLink(project);
 
   return (
@@ -126,12 +126,21 @@ function ProjectDetail() {
                       )}
                     </dd>
                   </div>
-                  <div className="flex items-center justify-between gap-4 border-t border-border/60 pt-4">
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/45">Duration</dt>
-                    <dd className="inline-flex items-center gap-1.5 font-display text-lg">
-                      <Clock className="h-3.5 w-3.5 text-accent" /> {project.duration}
-                    </dd>
-                  </div>
+                  {project.client && (
+                    <div className="flex items-center justify-between gap-4 border-t border-border/60 pt-4">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/45">Client</dt>
+                      <dd className="font-display text-lg">{project.client}</dd>
+                    </div>
+                  )}
+                  {project.duration && (
+                    <div className="flex items-center justify-between gap-4 border-t border-border/60 pt-4">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/45">Duration</dt>
+                      <dd className="inline-flex items-center gap-1.5 font-display text-lg">
+                        <Clock className="h-3.5 w-3.5 text-accent" /> {project.duration}
+                      </dd>
+                    </div>
+                  )}
+                  {project.services.length > 0 && (
                   <div className="border-t border-border/60 pt-4">
                     <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-foreground/45">Services delivered</dt>
                     <dd className="mt-3 flex flex-wrap gap-1.5">
@@ -145,6 +154,7 @@ function ProjectDetail() {
                       ))}
                     </dd>
                   </div>
+                  )}
                 </dl>
               </div>
             </Reveal>

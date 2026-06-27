@@ -1,8 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, MessageCircle, MapPin, Clock, Instagram, Linkedin, Github } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, MessageCircle, MapPin, Clock, Instagram, Linkedin, Github, Check } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { SectionLabel } from "@/components/SectionLabel";
 import { SOCIAL, STUDIO_NAME, WHATSAPP_NUMBER, WHATSAPP_URL, whatsappLink } from "@/lib/site";
+import { cmsEnabled } from "@/lib/supabase";
+import { submitLead } from "@/lib/cms";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -19,23 +22,50 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const data = new FormData(form);
     const val = (key: string) => (data.get(key) as string | null)?.trim() ?? "";
     const types = (data.getAll("projectType") as string[]).join(", ");
+    const budget = val("budget");
+    const message = [budget && `Budget: ${budget}`, val("message")].filter(Boolean).join("\n");
 
+    // Primary path: store the lead in the CMS (contact_leads table).
+    if (cmsEnabled) {
+      setStatus("submitting");
+      setErrorMsg("");
+      const res = await submitLead({
+        name: val("name"),
+        email: val("email"),
+        company: val("company"),
+        service: types,
+        message,
+      });
+      if (res.ok) {
+        setStatus("success");
+        form.reset();
+        return;
+      }
+      setStatus("error");
+      setErrorMsg(res.error ?? "Something went wrong. Please try WhatsApp instead.");
+      return;
+    }
+
+    // Fallback when the CMS isn't configured: prefill WhatsApp.
     const lines = [
       "Hi Growth Studio, I'd like to discuss a project.",
       "",
       val("name") && `Name: ${val("name")}`,
       val("email") && `Email: ${val("email")}`,
       val("company") && `Company: ${val("company")}`,
-      val("budget") && `Budget: ${val("budget")}`,
+      budget && `Budget: ${budget}`,
       types && `Services: ${types}`,
       val("message") && `Project: ${val("message")}`,
     ].filter(Boolean);
-
     window.open(whatsappLink(lines.join("\n")), "_blank", "noopener,noreferrer");
   };
 
@@ -55,6 +85,26 @@ function ContactPage() {
 
         <div className="mt-20 grid gap-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
+            {status === "success" ? (
+              <div className="glass-strong flex min-h-[28rem] flex-col items-center justify-center rounded-3xl p-8 text-center md:p-10">
+                <span className="grid h-16 w-16 place-items-center rounded-full bg-accent/15 text-accent ring-1 ring-accent/30">
+                  <Check className="h-7 w-7" />
+                </span>
+                <h2 className="mt-8 font-display text-4xl leading-tight md:text-5xl">
+                  Thank you. We'll get back to you shortly.
+                </h2>
+                <p className="mt-4 max-w-md text-foreground/65">
+                  Your message has landed. Expect a reply within 24 hours, Mon — Fri.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setStatus("idle")}
+                  className="mt-8 inline-flex items-center gap-2 rounded-full border border-foreground/15 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.22em] transition-colors hover:border-accent hover:text-accent"
+                >
+                  Send another
+                </button>
+              </div>
+            ) : (
             <form
               onSubmit={handleSubmit}
               className="glass-strong rounded-3xl p-8 md:p-10"
@@ -92,16 +142,29 @@ function ContactPage() {
 
               <button
                 type="submit"
-                className="group mt-8 inline-flex items-center gap-3 rounded-full bg-accent px-7 py-4 font-mono text-[11px] uppercase tracking-[0.22em] text-accent-foreground transition-all hover:shadow-[0_0_40px_-5px_var(--accent)]"
+                disabled={status === "submitting"}
+                className="group mt-8 inline-flex items-center gap-3 rounded-full bg-accent px-7 py-4 font-mono text-[11px] uppercase tracking-[0.22em] text-accent-foreground transition-all hover:shadow-[0_0_40px_-5px_var(--accent)] disabled:opacity-60"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
-                Send via WhatsApp
+                {cmsEnabled
+                  ? status === "submitting"
+                    ? "Sending…"
+                    : "Send message"
+                  : "Send via WhatsApp"}
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:rotate-45" />
               </button>
+              {status === "error" && (
+                <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.22em] text-[oklch(0.62_0.2_25)]">
+                  {errorMsg}
+                </p>
+              )}
               <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.22em] text-foreground/45">
-                Opens WhatsApp with your details prefilled — no email required.
+                {cmsEnabled
+                  ? "We'll reply within 24 hours, Mon — Fri."
+                  : "Opens WhatsApp with your details prefilled — no email required."}
               </p>
             </form>
+            )}
           </Reveal>
 
           <Reveal className="lg:col-span-5 space-y-3" delay={120}>

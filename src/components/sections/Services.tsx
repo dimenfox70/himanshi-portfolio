@@ -1,12 +1,14 @@
 import {
   ShoppingBag, TrendingUp, Filter, Rocket, Code2, Plug,
   Zap, Gauge, Repeat, CreditCard, ArrowRightLeft, LineChart,
+  Paintbrush, type LucideIcon,
 } from "lucide-react";
 import { SectionLabel } from "../SectionLabel";
 import { Reveal } from "../Reveal";
 import { TiltCard } from "../TiltCard";
+import type { ServiceItem } from "@/lib/cms";
 
-const services = [
+const STATIC_SERVICES = [
   { icon: ShoppingBag, t: "Shopify Development", d: "Custom Shopify stores built for performance and scalability." },
   { icon: TrendingUp, t: "Conversion Rate Optimization", d: "Improve conversions, revenue, and customer experience." },
   { icon: Filter, t: "Sales Funnels", d: "Upsell, cross-sell and retention-focused customer journeys." },
@@ -21,7 +23,20 @@ const services = [
   { icon: LineChart, t: "Growth Consulting", d: "Strategy, analytics and commerce planning." },
 ];
 
-export function ServicesSection() {
+// Maps CMS icon names (lucide) to components, with a sensible fallback.
+const ICON_MAP: Record<string, LucideIcon> = {
+  ShoppingBag, TrendingUp, Filter, Rocket, Code2, Plug, Zap, Gauge,
+  Repeat, CreditCard, ArrowRightLeft, LineChart, Paintbrush,
+};
+
+type ResolvedService = { t: string; d: string; icon: LucideIcon };
+
+export function ServicesSection({ items }: { items?: ServiceItem[] }) {
+  const services: ResolvedService[] =
+    items && items.length
+      ? items.map((s) => ({ t: s.t, d: s.d, icon: (s.icon && ICON_MAP[s.icon]) || ShoppingBag }))
+      : STATIC_SERVICES;
+
   return (
     <section id="services" className="relative py-32">
       <div className="container-x mx-auto max-w-[1600px]">

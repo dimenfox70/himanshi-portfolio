@@ -7,10 +7,14 @@ import { OngoingWork } from "@/components/sections/OngoingWork";
 import { Industries } from "@/components/sections/Industries";
 import { Timeline } from "@/components/sections/Timeline";
 import { Testimonials } from "@/components/sections/Testimonials";
+import { Skills } from "@/components/sections/Skills";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { Marquee } from "@/components/Marquee";
+import { loadHomeData } from "@/lib/cms";
 
 export const Route = createFileRoute("/")({
+  loader: () => loadHomeData(),
+  staleTime: 60_000,
   head: () => ({
     meta: [
       { title: "Shopify Growth Partner | Shopify Development, CRO & Custom Solutions" },
@@ -25,17 +29,19 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const { hero, projects, testimonials, services, skills } = Route.useLoaderData();
   return (
     <>
-      <Hero />
+      <Hero hero={hero} />
       <AboutTeaser />
-      <ServicesSection />
-      <FeaturedShopifyProjects />
+      <ServicesSection items={services} />
+      <FeaturedShopifyProjects projects={projects} />
       <OngoingWork />
       <Marquee items={["Shopify CRO", "Automation", "Chatbot Integration", "Virtual Try-On Integration", "Development", "Custom Software"]} />
       <Industries />
+      <Skills items={skills} />
       <Timeline />
-      <Testimonials />
+      <Testimonials items={testimonials} />
       <ContactCTA />
     </>
   );

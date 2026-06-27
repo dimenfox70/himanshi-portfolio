@@ -21,6 +21,8 @@ export async function upsertProject(
     slug: data.slug,
     category_id: data.category_id ?? null,
     industry: data.industry || null,
+    client_name: data.client_name || null,
+    duration: data.duration || null,
     short_description: data.short_description || null,
     full_description: data.full_description || null,
     website_url: data.website_url || null,

@@ -1,8 +1,16 @@
 import { z } from "zod";
 
 const strArray = z.array(z.string()).optional();
+const titleDescArray = z
+  .array(z.object({ title: z.string(), desc: z.string().optional() }))
+  .optional();
 
 export const caseStudySchema = z.object({
+  // Common case-study sections (editable for every project type)
+  challenge: z.string().optional(),
+  solution: titleDescArray,
+  results: strArray,
+  outcomes: titleDescArray,
   features: strArray,
   tech_stack: strArray,
   instagram_url: z.string().url().or(z.literal("")).optional(),
@@ -34,6 +42,8 @@ export const projectSchema = z.object({
     z.string().uuid().nullable(),
   ),
   industry: z.string().optional().default(""),
+  client_name: z.string().optional().default(""),
+  duration: z.string().optional().default(""),
   short_description: z.string().optional().default(""),
   full_description: z.string().optional().default(""),
   website_url: z.string().url("Must be a valid URL").or(z.literal("")).optional(),

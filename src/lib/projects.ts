@@ -59,6 +59,8 @@ export type Project = {
   slug: string;
   name: string;
   industry: string;
+  /** Client/brand name (CMS-managed). */
+  client?: string;
   year: string;
   summary: string;
   thumbnail: string;
@@ -67,6 +69,8 @@ export type Project = {
   featured?: boolean;
   liveUrl?: string;
   duration: string;
+  /** Single "Challenge" narrative (CMS-managed). */
+  challenge?: string;
   /** Layout selector — defaults to "shopify". */
   kind: ProjectKind;
   services: string[];

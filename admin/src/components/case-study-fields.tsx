@@ -28,108 +28,173 @@ export function CaseStudyFields({
     </div>
   );
 
-  if (type === "social_media_marketing") {
-    return (
+  return (
+    <div className="space-y-8">
+      {/* Common sections — editable for every project type */}
       <div className="space-y-4">
-        <Field label="Instagram URL">
-          <Input
-            value={value.instagram_url ?? ""}
-            onChange={(e) => set("instagram_url", e.target.value)}
-            placeholder="https://www.instagram.com/brand/"
+        <Field label="Challenge">
+          <Textarea
+            value={value.challenge ?? ""}
+            onChange={(e) => set("challenge", e.target.value)}
+            placeholder="What problem did the client need solved?"
           />
         </Field>
-        <Field label="Brand Information">
-          <Textarea value={value.brand_info ?? ""} onChange={(e) => set("brand_info", e.target.value)} />
-        </Field>
-        <Field label="Post URLs (content & creative showcase)">
-          <TagInput value={value.post_urls ?? []} onChange={(v) => set("post_urls", v)} placeholder="Paste a post URL, press Enter" />
-        </Field>
-      </div>
-    );
-  }
 
-  if (type === "cinematography") {
-    return (
-      <div className="space-y-4">
         <ObjectListField
-          label="Project Story"
-          rows={value.story ?? []}
-          fields={[{ key: "label", placeholder: "Section (e.g. Challenge)" }, { key: "body", placeholder: "Story text", textarea: true }]}
-          onChange={(rows) => set("story", rows as CaseStudy["story"])}
+          label="Solution"
+          rows={value.solution ?? []}
+          fields={[
+            { key: "title", placeholder: "Solution title (e.g. Bundle Builder)" },
+            { key: "desc", placeholder: "What you delivered", textarea: true },
+          ]}
+          onChange={(rows) => set("solution", rows as CaseStudy["solution"])}
         />
+
+        <Field label="Results (short wins, shown as chips)">
+          <TagInput
+            value={value.results ?? []}
+            onChange={(v) => set("results", v)}
+            placeholder="e.g. Higher AOV"
+          />
+        </Field>
+
+        <Field label="Features Implemented">
+          <TagInput value={value.features ?? []} onChange={(v) => set("features", v)} />
+        </Field>
+
+        <Field label="Technology Stack">
+          <TagInput value={value.tech_stack ?? []} onChange={(v) => set("tech_stack", v)} />
+        </Field>
+
         <ObjectListField
-          label="Project Highlights"
-          rows={value.highlights ?? []}
-          fields={[{ key: "title", placeholder: "Highlight (e.g. 20 Hours)" }, { key: "desc", placeholder: "Description" }]}
-          onChange={(rows) => set("highlights", rows as CaseStudy["highlights"])}
+          label="Business Outcomes"
+          rows={value.outcomes ?? []}
+          fields={[
+            { key: "title", placeholder: "Outcome (e.g. Faster Store Speed)" },
+            { key: "desc", placeholder: "Detail", textarea: true },
+          ]}
+          onChange={(rows) => set("outcomes", rows as CaseStudy["outcomes"])}
         />
-        <Field label="Production Details">
-          <Textarea value={value.production ?? ""} onChange={(e) => set("production", e.target.value)} />
-        </Field>
-        <Field label="Equipment Used">
-          <TagInput value={value.equipment ?? []} onChange={(v) => set("equipment", v)} />
-        </Field>
-        <Field label="Location Information">
-          <Input value={value.location ?? ""} onChange={(e) => set("location", e.target.value)} />
-        </Field>
       </div>
-    );
-  }
 
-  if (type === "branding") {
-    return (
-      <div className="space-y-4">
-        <Field label="Logo Design (image URL)">
-          <Input value={value.logo_url ?? ""} onChange={(e) => set("logo_url", e.target.value)} />
-        </Field>
-        <Field label="Brand Colors (hex values)">
-          <TagInput value={value.colors ?? []} onChange={(v) => set("colors", v)} placeholder="#1A1A1A" />
-        </Field>
-        <Field label="Typography">
-          <Input value={value.typography ?? ""} onChange={(e) => set("typography", e.target.value)} placeholder="Inter / Playfair Display" />
-        </Field>
-        <Field label="Brand Applications">
-          <TagInput value={value.applications ?? []} onChange={(v) => set("applications", v)} />
-        </Field>
-      </div>
-    );
-  }
-
-  if (type === "ai_product") {
-    return (
-      <div className="space-y-4">
-        <Field label="Overview">
-          <Textarea value={value.overview ?? ""} onChange={(e) => set("overview", e.target.value)} />
-        </Field>
-        <Field label="Problem Solved">
-          <Textarea value={value.problem ?? ""} onChange={(e) => set("problem", e.target.value)} />
-        </Field>
-        <Field label="Technology Used">
-          <TagInput value={value.ai_tech ?? []} onChange={(v) => set("ai_tech", v)} />
-        </Field>
-        <Field label="Workflow">
-          <Textarea value={value.workflow ?? ""} onChange={(e) => set("workflow", e.target.value)} />
-        </Field>
-      </div>
-    );
-  }
-
-  // shopify_development, website_development, cro, automation
-  return (
-    <div className="space-y-4">
-      <Field label="Features Implemented">
-        <TagInput value={value.features ?? []} onChange={(v) => set("features", v)} />
-      </Field>
-      <Field label="Technology Stack">
-        <TagInput value={value.tech_stack ?? []} onChange={(v) => set("tech_stack", v)} />
-      </Field>
-      {type === "automation" && (
-        <Field label="Workflow">
-          <Textarea value={value.workflow ?? ""} onChange={(e) => set("workflow", e.target.value)} />
-        </Field>
-      )}
+      {/* Type-specific extras */}
+      {renderTypeSpecific()}
     </div>
   );
+
+  function renderTypeSpecific() {
+    if (type === "social_media_marketing") {
+      return (
+        <div className="space-y-4 border-t border-[var(--color-border)] pt-6">
+          <Field label="Instagram URL">
+            <Input
+              value={value.instagram_url ?? ""}
+              onChange={(e) => set("instagram_url", e.target.value)}
+              placeholder="https://www.instagram.com/brand/"
+            />
+          </Field>
+          <Field label="Brand Information">
+            <Textarea value={value.brand_info ?? ""} onChange={(e) => set("brand_info", e.target.value)} />
+          </Field>
+          <Field label="Post URLs (content & creative showcase)">
+            <TagInput
+              value={value.post_urls ?? []}
+              onChange={(v) => set("post_urls", v)}
+              placeholder="Paste a post URL, press Enter"
+            />
+          </Field>
+        </div>
+      );
+    }
+
+    if (type === "cinematography") {
+      return (
+        <div className="space-y-4 border-t border-[var(--color-border)] pt-6">
+          <ObjectListField
+            label="Project Story"
+            rows={value.story ?? []}
+            fields={[
+              { key: "label", placeholder: "Section (e.g. Challenge)" },
+              { key: "body", placeholder: "Story text", textarea: true },
+            ]}
+            onChange={(rows) => set("story", rows as CaseStudy["story"])}
+          />
+          <ObjectListField
+            label="Project Highlights"
+            rows={value.highlights ?? []}
+            fields={[
+              { key: "title", placeholder: "Highlight (e.g. 20 Hours)" },
+              { key: "desc", placeholder: "Description" },
+            ]}
+            onChange={(rows) => set("highlights", rows as CaseStudy["highlights"])}
+          />
+          <Field label="Production Details">
+            <Textarea value={value.production ?? ""} onChange={(e) => set("production", e.target.value)} />
+          </Field>
+          <Field label="Equipment Used">
+            <TagInput value={value.equipment ?? []} onChange={(v) => set("equipment", v)} />
+          </Field>
+          <Field label="Location Information">
+            <Input value={value.location ?? ""} onChange={(e) => set("location", e.target.value)} />
+          </Field>
+        </div>
+      );
+    }
+
+    if (type === "branding") {
+      return (
+        <div className="space-y-4 border-t border-[var(--color-border)] pt-6">
+          <Field label="Logo Design (image URL)">
+            <Input value={value.logo_url ?? ""} onChange={(e) => set("logo_url", e.target.value)} />
+          </Field>
+          <Field label="Brand Colors (hex values)">
+            <TagInput value={value.colors ?? []} onChange={(v) => set("colors", v)} placeholder="#1A1A1A" />
+          </Field>
+          <Field label="Typography">
+            <Input
+              value={value.typography ?? ""}
+              onChange={(e) => set("typography", e.target.value)}
+              placeholder="Inter / Playfair Display"
+            />
+          </Field>
+          <Field label="Brand Applications">
+            <TagInput value={value.applications ?? []} onChange={(v) => set("applications", v)} />
+          </Field>
+        </div>
+      );
+    }
+
+    if (type === "ai_product") {
+      return (
+        <div className="space-y-4 border-t border-[var(--color-border)] pt-6">
+          <Field label="Overview">
+            <Textarea value={value.overview ?? ""} onChange={(e) => set("overview", e.target.value)} />
+          </Field>
+          <Field label="Problem Solved">
+            <Textarea value={value.problem ?? ""} onChange={(e) => set("problem", e.target.value)} />
+          </Field>
+          <Field label="AI / ML Technology">
+            <TagInput value={value.ai_tech ?? []} onChange={(v) => set("ai_tech", v)} />
+          </Field>
+          <Field label="Workflow">
+            <Textarea value={value.workflow ?? ""} onChange={(e) => set("workflow", e.target.value)} />
+          </Field>
+        </div>
+      );
+    }
+
+    if (type === "automation") {
+      return (
+        <div className="space-y-4 border-t border-[var(--color-border)] pt-6">
+          <Field label="Workflow">
+            <Textarea value={value.workflow ?? ""} onChange={(e) => set("workflow", e.target.value)} />
+          </Field>
+        </div>
+      );
+    }
+
+    return null;
+  }
 }
 
 function ObjectListField({

@@ -36,6 +36,11 @@ export interface ProjectImage {
 
 /** Shape of the per-type `case_study` jsonb. All fields optional. */
 export interface CaseStudy {
+  // common (every project type)
+  challenge?: string;
+  solution?: { title: string; desc?: string }[];
+  results?: string[];
+  outcomes?: { title: string; desc?: string }[];
   // shopify / website
   features?: string[];
   tech_stack?: string[];

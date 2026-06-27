@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check } from "lucide-react";
 import { SectionLabel } from "../SectionLabel";
 import { Reveal } from "../Reveal";
-import { getFeaturedProject, projects, type Project } from "@/lib/projects";
+import { projects as staticProjects, type Project } from "@/lib/projects";
 
 function IndustryBadge({ industry }: { industry: string }) {
   return (
@@ -161,9 +161,11 @@ function FeaturedCard({ p }: { p: Project }) {
   );
 }
 
-export function FeaturedShopifyProjects() {
-  const featured = getFeaturedProject();
-  const rest = projects.filter((p) => p.slug !== featured.slug);
+export function FeaturedShopifyProjects({ projects }: { projects?: Project[] }) {
+  const list = projects?.length ? projects : staticProjects;
+  if (list.length === 0) return null;
+  const featured = list.find((p) => p.featured) ?? list[0];
+  const rest = list.filter((p) => p.slug !== featured.slug);
 
   return (
     <section id="projects" className="relative py-32 border-t border-border/60">

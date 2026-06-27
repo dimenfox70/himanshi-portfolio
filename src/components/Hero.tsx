@@ -1,9 +1,24 @@
 import { ArrowUpRight, ArrowDown } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
 import { WHATSAPP_URL } from "@/lib/site";
+import type { HeroContent } from "@/lib/cms";
 import heroAtmosphere from "@/assets/hero-atmosphere.jpg";
 
-export function Hero() {
+const DEFAULT_INTRO =
+  "I help D2C brands build, optimize, and scale Shopify stores through custom development, CRO, sales funnels, automation, and API integrations. Every solution is designed to improve customer experience and drive measurable revenue growth.";
+
+const DEFAULT_STATS: HeroContent["stats"] = [
+  { num: "50+", label: "Projects Delivered" },
+  { num: "10+", label: "Industries Served" },
+  { num: "100%", label: "Custom Solutions" },
+  { num: "24/7", label: "Growth Focused" },
+];
+
+export function Hero({ hero }: { hero?: HeroContent }) {
+  const badge = hero?.badge ?? "Available for New Projects";
+  const intro = hero?.intro ?? DEFAULT_INTRO;
+  const stats = hero?.stats?.length ? hero.stats : DEFAULT_STATS;
+
   return (
     <section className="relative isolate min-h-[100svh] overflow-hidden pt-32 grain">
       {/* Atmosphere */}
@@ -26,7 +41,7 @@ export function Hero() {
         <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.25em] text-foreground/55 animate-fade-in">
           <span className="inline-flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-accent animate-blink" />
-            Available for New Projects
+            {badge}
           </span>
           <span className="hidden md:inline">Jaipur, India · Serving Globally</span>
           <span>Shopify Growth Studio</span>
@@ -52,12 +67,7 @@ export function Hero() {
             <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-accent">
               [ Shopify Growth & Commerce Partner ]
             </p>
-            <p className="mt-4 text-lg leading-relaxed text-foreground/80">
-              I help D2C brands build, optimize, and scale Shopify stores
-              through custom development, CRO, sales funnels, automation, and
-              API integrations. Every solution is designed to improve customer
-              experience and drive measurable revenue growth.
-            </p>
+            <p className="mt-4 text-lg leading-relaxed text-foreground/80">{intro}</p>
           </div>
 
           <div className="md:col-span-4 md:col-start-7 opacity-0 animate-fade-up [animation-delay:.75s]">
@@ -82,15 +92,10 @@ export function Hero() {
 
         {/* Floating mini stats */}
         <div className="mt-20 grid grid-cols-2 gap-3 sm:grid-cols-4 opacity-0 animate-fade-up [animation-delay:1s]">
-          {[
-            ["50+", "Projects Delivered"],
-            ["10+", "Industries Served"],
-            ["100%", "Custom Solutions"],
-            ["24/7", "Growth Focused"],
-          ].map(([k, v]) => (
-            <div key={v} className="glass rounded-2xl p-5">
-              <p className="font-display text-4xl text-gradient-gold">{k}</p>
-              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.22em] text-foreground/55">{v}</p>
+          {stats.map((s) => (
+            <div key={s.label} className="glass rounded-2xl p-5">
+              <p className="font-display text-4xl text-gradient-gold">{s.num}</p>
+              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.22em] text-foreground/55">{s.label}</p>
             </div>
           ))}
         </div>
